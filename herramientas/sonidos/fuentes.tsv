@@ -1,0 +1,12 @@
+# Las grabaciones de Soothe y cómo se preparan. Columnas, separadas por tabulador:
+#   nombre  modo  inicio(s)  duración(s; 0 = hasta el final)  pasa altos(Hz; 0 = ninguno)  objetivo(LUFS)  tope de pico(dBFS)  códec  extensión  dirección
+# El modo "bucle" mide la sonoridad de todo el tramo; "golpe", la del momento más fuerte.
+# La fogata va más abajo y con más margen de pico: sus crujidos son golpes, el codificador les sube el pico
+# y a la par del resto sonarían más fuerte.
+# El cuenco original trae dos golpes (al segundo 1,2 y al 25,0): se toma solo el primero, con su cola.
+arroyo	bucle	30	150	35	-24	-1	aac	mp3	https://www.nps.gov/nps-audiovideo/legacy/mp3/imr/avElement/romo-StreamAmbientROMO52516BlackCanyonTrailFinal1.mp3
+aves	bucle	20	180	0	-24	-1	aac	ogg	https://cdn.freesound.org/previews/573/573080_1149179-hq.ogg
+mar	bucle	0	0	30	-24	-1	aac	ogg	https://cdn.freesound.org/previews/578/578524_5487341-hq.ogg
+lluvia	bucle	2	150	80	-24	-1.5	aac	ogg	https://cdn.freesound.org/previews/865/865323_5828667-hq.ogg
+fogata	bucle	2	140	35	-27	-3.5	aac	ogg	https://cdn.freesound.org/previews/453/453784_612689-hq.ogg
+cuenco	golpe	0	24.5	0	-20	0	alac	wav	https://upload.wikimedia.org/wikipedia/commons/8/80/Sound_recording_of_a_hand-forged_Nepalese_Full_Moon_singing_bowl_%28346.3_Hz%2C_F4%29.wav
