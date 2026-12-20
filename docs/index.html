@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soothe: sonidos para tomarse una pausa, en la barra de menús del Mac</title>
+<meta name="description" content="Sonidos para calmar la mente y tomarse una pausa, en la barra de menús del Mac. Quince sonidos que se mezclan, cada uno con su respaldo en estudios publicados. Hecho con Claude.">
+<meta property="og:title" content="Soothe">
+<meta property="og:description" content="Sonido con ciencia para calmar la mente. Sonidos para tomarse una pausa, en la barra de menús del Mac.">
+<meta property="og:image" content="https://lastrarteroth.github.io/soothe/icono.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root {
+    --ventana: #FFFFFF;
+    --tinta: #111113;
+    --gris: #6E6E73;
+    --gris2: #A1A1A6;
+    --linea: #E5E5EA;
+    --suave: #F5F5F7;
+    --lateral: #F7F7F9;
+    --rojo: #E5281F;
+    --foco: #111113;
+    --fuente: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ventana); color: var(--tinta); font-family: var(--fuente); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  a:focus-visible, .boton:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; border-radius: 4px; }
+  code { font-family: var(--mono); font-size: .88em; background: var(--suave); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+  img { max-width: 100%; height: auto; display: block; }
+  .ancho { width: min(1120px, 100% - 48px); margin: 0 auto; }
+
+  .logo { display: inline-flex; align-items: baseline; font-weight: 700; letter-spacing: -.04em; line-height: .9; text-decoration: none; }
+  .logo i { display: block; width: .19em; height: .19em; border-radius: 50%; background: var(--rojo); margin-left: .05em; flex: none; }
+
+  .barra { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.88); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--linea); }
+  .barra .ancho { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .barra .logo { font-size: 26px; }
+  .menu { display: flex; gap: 26px; font-size: 14px; font-weight: 500; }
+  .menu a { text-decoration: none; color: var(--gris); }
+  .menu a:hover { color: var(--tinta); }
+
+  .portada { padding: 76px 0 84px; }
+  .portada .ancho { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+  .icono-grande { width: 76px; height: 76px; margin-bottom: 26px; }
+  h1 { font-size: clamp(34px, 4vw, 52px); font-weight: 700; letter-spacing: -.025em; word-spacing: .06em; line-height: 1.06; margin: 0; }
+  .bajada { font-size: 19px; color: var(--gris); letter-spacing: -.01em; line-height: 1.45; margin: 20px 0 0; max-width: 30em; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .boton { display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 9px; font-size: 14.5px; font-weight: 600; text-decoration: none; background: var(--ventana); box-shadow: inset 0 0 0 1px var(--linea); }
+  .boton:hover { background: var(--suave); }
+  .boton.principal { background: var(--tinta); color: #fff; box-shadow: none; }
+  .boton.principal:hover { opacity: .86; }
+  .nota { font-size: 13px; color: var(--gris); margin: 16px 0 0; }
+
+  .captura { margin: 0; }
+  .captura img { border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,.09), 0 24px 60px rgba(17,17,19,.13); }
+  .captura.suelta img { border-radius: 0; box-shadow: none; }
+  /* Las imágenes que la app dibuja sobre su propio fondo gris: sin otra sombra encima. */
+  .captura.plana img { box-shadow: none; }
+  .captura figcaption { font-size: 13px; color: var(--gris); margin: 14px 4px 0; text-align: center; }
+
+  section { padding: 84px 0; border-top: 1px solid var(--linea); }
+  .rotulo { font-size: 13px; font-weight: 600; color: var(--gris); margin: 0 0 10px; }
+  h2.grande { font-size: clamp(28px, 3.6vw, 40px); font-weight: 700; letter-spacing: -.025em; word-spacing: .05em; line-height: 1.05; margin: 0; }
+  .parrafo { font-size: 17px; color: var(--gris); letter-spacing: -.008em; line-height: 1.5; margin: 16px 0 0; max-width: 36em; }
+  .encabezado { margin-bottom: 40px; }
+  .gris-suave { background: var(--lateral); }
+
+  .sellos { padding: 0; border-top: 0; }
+  .sellos-envoltorio { padding: 0 0 84px; }
+  .rejilla3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; }
+  .sello { padding: 28px 28px 26px; }
+  .sello + .sello { border-left: 1px solid var(--linea); }
+  .sello h3 { font-size: 20px; font-weight: 700; letter-spacing: -.03em; margin: 0 0 8px; }
+  .sello p { font-size: 14.5px; color: var(--gris); margin: 0 0 8px; line-height: 1.5; }
+  .sello p:last-child { margin-bottom: 0; }
+  .sello .glifo { width: 26px; height: 26px; margin-bottom: 14px; fill: none; stroke: var(--tinta); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: start; }
+  .pasos { border-top: 1px solid var(--linea); counter-reset: paso; margin: 0; padding: 0; list-style: none; }
+  .paso { display: grid; grid-template-columns: 48px minmax(0, 1fr); padding: 18px 0; border-bottom: 1px solid var(--linea); align-items: baseline; font-size: 15.5px; counter-increment: paso; }
+  .paso:before { content: "0" counter(paso); font-size: 14px; font-weight: 600; color: var(--gris); font-variant-numeric: tabular-nums; }
+  .paso p { margin: 0; }
+  .lista { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--linea); }
+  .lista li { padding: 15px 0; border-bottom: 1px solid var(--linea); font-size: 15.5px; }
+  .lista b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .lista span { color: var(--gris); font-size: 14.5px; }
+  .par { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+
+  /* Las filas del tablero: cada sonido con su respaldo. */
+  .filas { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--linea); }
+  .fila { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
+  .fila > b { font-size: 14px; font-weight: 600; color: var(--gris); }
+  .sonidos { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0; padding: 0; list-style: none; }
+  .sonido { display: inline-flex; align-items: baseline; gap: 9px; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  /* Como en la app: tres barras que suben, y las que cuentan van en tinta. */
+  .barras { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
+  .barras i { display: block; width: 3px; border-radius: 1px; background: var(--linea); }
+  .barras i:nth-child(1) { height: 5px; } .barras i:nth-child(2) { height: 8px; } .barras i:nth-child(3) { height: 11px; }
+  .barras.b1 i:nth-child(-n+1), .barras.b2 i:nth-child(-n+2), .barras.b3 i:nth-child(-n+3) { background: var(--tinta); }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 20px 0 0; font-size: 13.5px; color: var(--gris); }
+  .leyenda > span { display: inline-flex; align-items: center; gap: 8px; }
+
+  .terminal { margin: 0; min-width: 0; max-width: 100%; padding: 22px 24px; border-radius: 12px; background: var(--suave); box-shadow: inset 0 0 0 1px var(--linea); font-family: var(--mono); font-size: 13px; line-height: 1.75; overflow-x: auto; white-space: pre; color: var(--tinta); }
+  .terminal .p, .terminal .c { color: var(--gris); }
+  .terminal .p { user-select: none; }
+
+  footer { border-top: 1px solid var(--linea); padding: 40px 0 56px; background: var(--lateral); }
+  footer p { font-size: 13.5px; color: var(--gris); margin: 0 0 8px; max-width: 52em; }
+  footer .logo { font-size: 22px; margin-bottom: 14px; color: var(--tinta); }
+
+  @media (max-width: 900px) {
+    .portada { padding: 48px 0 56px; }
+    .portada .ancho, .dos, .par { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .rejilla3 { grid-template-columns: minmax(0, 1fr); }
+    .sello + .sello { border-left: 0; border-top: 1px solid var(--linea); }
+    section { padding: 56px 0; }
+    .sellos-envoltorio { padding-bottom: 56px; }
+    .menu a:not(:last-child) { display: none; }
+  }
+  @media (max-width: 520px) {
+    .ancho { width: calc(100% - 36px); }
+    .bajada { font-size: 17px; }
+    .paso { grid-template-columns: 36px minmax(0, 1fr); }
+    .fila { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="ancho">
+    <a class="logo" href="#inicio" aria-label="Soothe, inicio">Soothe<i aria-hidden="true"></i></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#sonidos">Los sonidos</a>
+      <a href="#ciencia">La ciencia</a>
+      <a href="#onda">La onda</a>
+      <a href="#maceta">La maceta</a>
+      <a href="#instalar">Instalar</a>
+      <a href="https://github.com/LastrarterotH/soothe">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="portada">
+    <div class="ancho">
+      <div>
+        <img class="icono-grande" src="icono.png" alt="Ícono de Soothe: una onda negra que se aquieta hasta un punto rojo" width="76" height="76">
+        <h1>Sonido con ciencia para calmar la mente.</h1>
+        <p class="bajada">Soothe es una app para tomarse una pausa, en la barra de menús del Mac. Conectas los sonidos que quieres, eliges cuántos minutos y suenan juntos. Al terminar, un toque de cuenco avisa y vuelve el silencio.</p>
+        <div class="acciones">
+          <a class="boton principal" href="https://github.com/LastrarterotH/soothe/releases/latest/download/Soothe.zip">Descargar Soothe 2.4.1</a>
+          <a class="boton" href="https://github.com/LastrarterotH/soothe">Ver el código en GitHub</a>
+        </div>
+        <p class="nota">Gratis. Mac con chip de Apple y macOS 14 o posterior. <a href="#instalar" style="white-space:nowrap">Cómo instalarla</a></p>
+      </div>
+      <figure class="captura plana">
+        <img src="img/panel.png" width="1304" height="1156" alt="El panel de Soothe con una pausa sonando: Marea, Arroyo y Aves conectados por cables al botón Parar, con los minutos y el volumen debajo. En la cabecera, la maceta con nueve hojas y, a su lado, dos que ya florecieron.">
+        <figcaption>El panel, con una pausa sonando.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="sellos">
+    <div class="ancho sellos-envoltorio">
+      <div class="rejilla3" role="group" aria-label="Hecho con Claude, autoría y aviso">
+        <div class="sello">
+          <svg class="glifo" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3v4M13 19v4M3 13h4M19 13h4M6 6l2.8 2.8M17.2 17.2 20 20M20 6l-2.8 2.8M8.8 17.2 6 20"/></svg>
+          <h3>Hecho con Claude</h3>
+          <p>El diseño, el código y las pruebas los hizo Claude (Anthropic) en Claude Code, a partir de pedidos en lenguaje corriente. No es un producto de Anthropic ni cuenta con su respaldo.</p>
+        </div>
+        <div class="sello">
+          <svg class="glifo" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3 4.5 6.5V13c0 5 3.6 8.4 8.5 10 4.9-1.6 8.5-5 8.5-10V6.5Z"/><path d="m9 13 3 3 5-5.5"/></svg>
+          <h3>Autoría</h3>
+          <p>Soothe se escribió desde cero, sin copiar ningún otro programa.</p>
+          <p>Dirección del software: Luis Lastra. Desarrollo: Claude (Anthropic).</p>
+        </div>
+        <div class="sello">
+          <svg class="glifo" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="9.5"/><path d="M13 7.5V14M13 17.5v.5"/></svg>
+          <h3>No es un tratamiento</h3>
+          <p>Soothe no reemplaza a un profesional de la salud. Se entrega tal cual, sin garantía.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="sonidos">
+    <div class="ancho">
+      <div class="encabezado">
+        <p class="rotulo">Los sonidos</p>
+        <h2 class="grande">Quince sonidos, uno por fila.</h2>
+        <p class="parrafo">El panel es un tablero: todos los sonidos a la vista, en cinco filas, y un cable de cada uno hasta el botón de empezar. Los de filas distintas se mezclan; los de una misma fila son alternativas, y conectar otro cambia uno por el otro. Las barras dicen cuánto respaldo tiene cada uno en estudios publicados: no todos pesan lo mismo.</p>
+      </div>
+      <ul class="filas">
+        <li class="fila"><b>Respirar</b>
+          <ul class="sonidos">
+            <li class="sonido">Marea <span class="barras b3" role="img" aria-label="respaldo fuerte"><i></i><i></i><i></i></span></li>
+            <li class="sonido">Suspiro <span class="barras b1" role="img" aria-label="respaldo inicial"><i></i><i></i><i></i></span></li>
+            <li class="sonido">Caja <span class="barras b1" role="img" aria-label="respaldo inicial"><i></i><i></i><i></i></span></li>
+          </ul></li>
+        <li class="fila"><b>Agua</b>
+          <ul class="sonidos">
+            <li class="sonido">Arroyo <span class="barras b2" role="img" aria-label="respaldo medio"><i></i><i></i><i></i></span></li>
+            <li class="sonido">Mar <span class="barras b1" role="img" aria-label="respaldo inicial"><i></i><i></i><i></i></span></li>
+            <li class="sonido">Lluvia <span class="barras b1" role="img" aria-label="respaldo inicial"><i></i><i></i><i></i></span></li>
+          </ul></li>
+        <li class="fila"><b>Bosque</b>
+          <ul class="sonidos">
+            <li class="sonido">Aves <span class="barras b2" role="img" aria-label="respaldo medio"><i></i><i></i><i></i></span></li>
+            <li class="sonido">Fogata <span class="barras b1" role="img" aria-label="respaldo inicial"><i></i><i></i><i></i></span></li>
+          </ul></li>
+        <li class="fila"><b>Ruido</b>
+          <ul class="sonidos">
+            <li class="sonido">Manto <span class="barras b2" role="img" aria-label="respaldo medio"><i></i><i></i><i></i></span></li>
+            <li class="sonido">Rosa <span class="barras b1" role="img" aria-label="respaldo inicial"><i></i><i></i><i></i></span></li>
+            <li class="sonido">Blanco <span class="barras b1" role="img" aria-label="respaldo inicial"><i></i><i></i><i></i></span></li>
+          </ul></li>
+        <li class="fila"><b>Tonos</b>
+          <ul class="sonidos">
+            <li class="sonido">Alfa <span class="barras b1" role="img" aria-label="respaldo inicial"><i></i><i></i><i></i></span></li>
+            <li class="sonido">Theta <span class="barras b1" role="img" aria-label="respaldo inicial"><i></i><i></i><i></i></span></li>
+            <li class="sonido">Pulso <span class="barras b1" role="img" aria-label="respaldo inicial"><i></i><i></i><i></i></span></li>
+            <li class="sonido">Cuenco <span class="barras b1" role="img" aria-label="respaldo inicial"><i></i><i></i><i></i></span></li>
+          </ul></li>
+      </ul>
+      <p class="leyenda" aria-hidden="true">
+        <span><span class="barras b3"><i></i><i></i><i></i></span> Fuerte: muchos estudios y metaanálisis que coinciden</span>
+        <span><span class="barras b2"><i></i><i></i><i></i></span> Medio: ensayos a favor, con límites claros</span>
+        <span><span class="barras b1"><i></i><i></i><i></i></span> Inicial: pocos estudios, chicos o con resultados mixtos</span>
+      </p>
+      <div class="dos" style="margin-top:56px">
+        <div>
+          <h3 style="font-size:22px;letter-spacing:-.02em;margin:0">Respirar es lo único que pide algo.</h3>
+          <p class="parrafo" style="font-size:16px">Marea, Suspiro y Caja son notas de vibráfono, una por segundo para que se puedan contar: suben mientras inhalas, bajan mientras exhalas y repiten la misma mientras sostienes el aire. Lo que calma es respirar lento; el sonido solo guía.</p>
+        </div>
+        <div>
+          <h3 style="font-size:22px;letter-spacing:-.02em;margin:0">Lo que quedó fuera.</h3>
+          <p class="parrafo" style="font-size:16px">El ruido marrón y el verde, los tonos isocrónicos, el audio 8D, el ASMR y la afinación a 432 hercios: no encontramos estudios que los respalden para calmar a personas adultas, o los que hay son muy pocos. La app explica cada caso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ciencia" class="gris-suave">
+    <div class="ancho dos">
+      <div>
+        <p class="rotulo">La ciencia</p>
+        <h2 class="grande">Se lee mirando.</h2>
+        <p class="parrafo">"La ciencia" abre una ventana con una guía y una ficha por sonido. Cada afirmación se contrastó con el artículo que cita, y donde la app apuesta por algo que ningún estudio probó, lo dice.</p>
+        <ul class="lista" style="margin-top:32px">
+          <li><b>Lo que suena de verdad</b><span>La respiración es la curva del ritmo, con una marca en cada nota. Los ruidos muestran su espectro medido; los tonos, la onda de cada oído; las grabaciones, su silueta.</span></li>
+          <li><b>Lo que encontraron los estudios</b><span>De a un resultado: una cifra grande, una frase, hacia dónde apunta y el enlace al artículo.</span></li>
+          <li><b>Ojo</b><span>Los límites, en una línea cada uno.</span></li>
+          <li><b>Leer el detalle</b><span>El texto completo: qué es, qué se sabe, los límites y las citas.</span></li>
+        </ul>
+      </div>
+      <figure class="captura">
+        <img src="img/ciencia.png" width="1200" height="1322" alt="La ventana de la ciencia en la ficha de Marea: la curva de la respiración con sus notas, la tira de la onda debajo y los dos primeros resultados de los estudios.">
+        <figcaption>La ficha de Marea.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="onda">
+    <div class="ancho">
+      <div class="encabezado">
+        <p class="rotulo">La onda</p>
+        <h2 class="grande">Ves lo que suena.</h2>
+        <p class="parrafo">Mientras suena una pausa, la marca de Soothe cobra vida. La onda se levanta cuando inhalas y se aquieta cuando exhalas, viaja hacia el punto rojo, y el punto late con cada nota de la guía. Lo que acompaña le riza el trazo: sale de medir lo que de verdad pasa por el mezclador.</p>
+      </div>
+      <figure class="captura plana">
+        <img src="img/onda.png" width="2440" height="524" alt="La ventana de la Onda en cinco momentos: en silencio, al empezar a inhalar, inhalando, con el aire adentro y exhalando.">
+        <figcaption>En silencio, al empezar a inhalar, inhalando, con el aire adentro y exhalando.</figcaption>
+      </figure>
+      <div class="dos" style="margin-top:48px">
+        <ul class="lista">
+          <li><b>En una ventana chica</b><span>Aparece sola cuando empieza la pausa y se va cuando termina. Flota sobre las demás ventanas, se arrastra y recuerda dónde la dejaste. Se oculta con su × o con "Ocultar la onda", en el pie del panel.</span></li>
+          <li><b>En el ícono de la barra de menús</b><span>En chico: sube y baja con la respiración, y el punto late con las notas.</span></li>
+        </ul>
+        <p class="parrafo" style="margin-top:0">Ningún estudio ha probado que una onda así guíe la respiración, y la app lo dice. Con "Reducir movimiento" activado en el Mac, la onda solo sube y baja, y el ícono queda quieto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="maceta" class="gris-suave">
+    <div class="ancho">
+      <div class="encabezado">
+        <p class="rotulo">La maceta</p>
+        <h2 class="grande">Una hoja por cada pausa.</h2>
+        <p class="parrafo">En la cabecera del panel hay una maceta. Cada pausa que llega a su cuenco le suma una hoja. Con la hoja 14 florece, y la pausa siguiente siembra otra: la que floreció pasa a la repisa. No hay una última.</p>
+      </div>
+      <figure class="captura plana">
+        <img src="img/maceta.png" width="2440" height="524" alt="La ventana de la Onda al terminar una pausa, en cinco momentos: la onda hecha una línea, la línea que baja mientras de ella sale la maceta, la maceta ya apoyada con ocho hojas, la novena hoja brotando y la maceta con nueve hojas sobre las palabras 9 pausas.">
+        <figcaption>Al terminar la pausa, la onda se vuelve suelo y de ella sale la maceta con su hoja nueva.</figcaption>
+      </figure>
+      <div class="par" style="margin-top:56px">
+        <ul class="lista">
+          <li><b>Qué cuenta como una pausa</b><span>La que llega a su cuenco. Pararla antes no suma. Una pausa sin fin suma si la paras después de tres minutos.</span></li>
+          <li><b>Si no la viste salir</b><span>Con la ventana de la onda oculta y el panel cerrado, la hoja espera: brota la próxima vez que abres el panel.</span></li>
+          <li><b>Lo que no hace</b><span>No cuenta días seguidos, no se marchita y no avisa nada. Si pasas un mes sin abrir Soothe, la maceta sigue igual.</span></li>
+          <li><b>La repisa</b><span>Un clic en la maceta abre una ventana con todas las que florecieron, seis por tabla.</span></li>
+        </ul>
+        <figure class="captura plana">
+          <img src="img/repisa.png" width="1080" height="618" alt="La repisa con catorce macetas florecidas en tres tablas, bajo el texto 14 macetas, 196 pausas.">
+          <figcaption>La repisa, con 14 macetas.</figcaption>
+        </figure>
+      </div>
+      <p class="parrafo" style="margin-top:40px">No encontramos ningún estudio de una planta que crezca con cada pausa. En siete experimentos, ver rota una racha de días seguidos quitó ganas de seguir (Silverman y Barasch, 2023): por eso la maceta suma y nunca resta. La app lo cuenta en "La ciencia".</p>
+    </div>
+  </section>
+
+  <section id="usarla">
+    <div class="ancho dos">
+      <div>
+        <p class="rotulo">Usarla</p>
+        <h2 class="grande">Conecta, elige y empieza.</h2>
+        <p class="parrafo">Soothe no tiene ventana principal: muestra una bienvenida por unos segundos y su ícono queda en la barra de menús. Al abrir no suena nada.</p>
+        <p class="parrafo"><b style="color:var(--tinta)">No pide ningún permiso</b> y no se conecta a internet. Recuerda tus preferencias y cuántas pausas llevas. No guarda fechas ni un historial.</p>
+        <figure class="captura suelta" style="margin-top:28px">
+          <img src="img/bienvenida.png" width="1040" height="760" alt="La bienvenida de Soothe: el ícono de la onda, el logotipo Soothe con punto rojo, la frase Sonido con ciencia para calmar la mente y la autoría.">
+        </figure>
+      </div>
+      <ol class="pasos">
+        <li class="paso"><p>Abre el panel desde el ícono: un clic lo muestra y otro clic lo guarda.</p></li>
+        <li class="paso"><p>Un clic en un sonido lo conecta, y otro lo saca. También puedes tirar un cable: arrastra desde un sonido hasta otro de otra fila y quedan conectados los dos.</p></li>
+        <li class="paso"><p>Elige cuántos minutos (3, 5, 10, 15 o sin fin) y el volumen. Va bajo: si tienes que alzar la voz para hablar encima del sonido, está muy fuerte. Cada fila conectada tiene además su propio deslizador.</p></li>
+        <li class="paso"><p>Aprieta <b>Empezar</b>. Para detener, <b>Parar</b>. Con el panel abierto, la barra espaciadora empieza y para.</p></li>
+        <li class="paso"><p>Con una pausa en curso puedes conectar y sacar sonidos sin que se corte. Si hay una guía de respiración, la cabecera dice cuándo inhalar y exhalar.</p></li>
+        <li class="paso"><p>Al terminar suena un cuenco, el sonido se va de a poco y la maceta suma una hoja. Si el Mac se duerme o cambia la salida de audio, la pausa se corta.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="instalar" class="gris-suave">
+    <div class="ancho dos">
+      <div>
+        <p class="rotulo">Instalar</p>
+        <h2 class="grande">Descárgala y ábrela.</h2>
+        <p class="parrafo">La primera vez toma un par de minutos. Después, doble clic.</p>
+        <p class="parrafo">Necesitas un Mac con chip de Apple (M1 o posterior) y macOS 14 o posterior. Para revisarlo: menú Apple &gt; Acerca de esta Mac.</p>
+        <p class="parrafo">Los pasos 4 a 6 se hacen una sola vez. macOS los pide porque Soothe no está notarizada por Apple, algo que requiere una cuenta pagada de desarrollador.</p>
+        <p class="parrafo"><b>Para actualizar:</b> cierra Soothe (en el panel, Salir), descarga el Soothe.zip nuevo y reemplaza la app en Aplicaciones. Tus preferencias y tu maceta se conservan. macOS puede volver a pedir "Abrir igualmente" (pasos 4 a 6).</p>
+        <p class="parrafo"><b>Para enterarte de versiones nuevas:</b> en GitHub, aprieta "Watch", elige "Custom" y marca "Releases". Te llega un correo con cada versión publicada y lo que cambió.</p>
+      </div>
+      <ol class="pasos">
+        <li class="paso"><p>Descarga <b><a href="https://github.com/LastrarterotH/soothe/releases/latest/download/Soothe.zip">Soothe.zip</a></b>, la última versión (unos 26 MB: trae sus grabaciones adentro).</p></li>
+        <li class="paso"><p>Abre el archivo descargado: se descomprime solo y aparece <b>Soothe</b>.</p></li>
+        <li class="paso"><p>Arrastra <b>Soothe</b> a la carpeta <b>Aplicaciones</b>.</p></li>
+        <li class="paso"><p>Ábrela con doble clic. La primera vez, macOS la bloquea con un aviso que dice que Apple no pudo verificarla. Aprieta <b>"Listo"</b> (no la mandes a la Papelera).</p></li>
+        <li class="paso"><p>Abre <b>Ajustes del Sistema &gt; Privacidad y seguridad</b> y baja hasta la sección <b>Seguridad</b>. Ahí aparece un aviso sobre Soothe: aprieta <b>"Abrir igualmente"</b> y confirma con tu contraseña o Touch ID.</p></li>
+        <li class="paso"><p>Si vuelve a aparecer el aviso, aprieta <b>"Abrir igualmente"</b> otra vez. Soothe muestra su bienvenida y queda en la barra de menús, arriba a la derecha, con el ícono de la onda.</p></li>
+      </ol>
+    </div>
+    <div class="ancho dos" style="margin-top:72px; padding-top:48px; border-top:1px solid var(--linea)">
+      <div>
+        <p class="rotulo">Compilarla tú</p>
+        <h3 style="font-size:24px;letter-spacing:-.025em;margin:0">Si prefieres compilarla.</h3>
+        <p class="parrafo" style="font-size:15.5px">Necesita lo mismo de arriba más las herramientas de línea de comandos de Apple: <code>xcode-select --install</code>. No necesita Xcode ni otras dependencias.</p>
+        <p class="parrafo" style="font-size:15.5px"><code>./probar.sh</code> corre las pruebas. El README explica los ensayos: uno enciende el motor de sonido de verdad con la salida muda y ensaya una pausa completa; otro hace clics y tira cables sobre el panel sin mover el mouse.</p>
+        <p class="parrafo" style="font-size:15.5px"><b>Para actualizar:</b> en la carpeta donde clonaste el código, corre <code>git pull</code> y <code>./build.sh</code>. Tus preferencias y tu maceta se conservan.</p>
+      </div>
+      <pre class="terminal"><span class="p">$</span> git clone https://github.com/LastrarterotH/soothe.git
+<span class="p">$</span> cd soothe
+<span class="p">$</span> ./build.sh   <span class="c"># compila, firma e instala</span></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <a class="logo" href="#inicio" aria-label="Soothe, inicio">Soothe<i aria-hidden="true"></i></a>
+    <p>Hecho con Claude Code. Soothe no es un producto de Anthropic ni cuenta con su respaldo. Dirección del software: Luis Lastra. Desarrollo: Claude (Anthropic).</p>
+    <p>El código usa la licencia <a href="https://github.com/LastrarterotH/soothe/blob/main/LICENSE">0BSD</a> (Zero-Clause BSD): haz con él lo que quieras, sin pedir permiso ni nombrar a nadie. La excepción son los sonidos: las grabaciones son de otras personas y conservan su licencia (cinco en dominio público o CC0, y el cuenco, de JAMBATI eu, bajo CC BY 4.0), y las guías de respirar las toca un programa con las muestras de vibráfono del banco MuseScore General, de Frank Wen, Michael Cowgill y S. Christian Collins, bajo licencia MIT. El detalle está en <a href="https://github.com/LastrarterotH/soothe/blob/main/Recursos/Sonidos/CREDITOS.md">Recursos/Sonidos/CREDITOS.md</a>.</p>
+    <p>Soothe significa calmar. Viene del inglés antiguo sōðian, "probar que algo es verdad": la misma raíz de soothsayer, el que dice la verdad.</p>
+    <p><a href="https://github.com/LastrarterotH/soothe">github.com/LastrarterotH/soothe</a></p>
+  </div>
+</footer>
+</body>
+</html>
