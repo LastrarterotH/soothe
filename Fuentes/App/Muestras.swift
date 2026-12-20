@@ -25,6 +25,9 @@ enum Muestras {
 
         // El panel recién abierto: en silencio, con Marea conectada.
         try escribir(panel(conductor(), en: t0), "panel-silencio")
+        // Con una versión más nueva publicada: la línea sobre el pie. A 1x, como en una pantalla sin Retina.
+        let nueva = VersionPublicada(numero: "2.6", pagina: URL(string: "https://github.com/LastrarterotH/soothe/releases/tag/v2.6")!)
+        try escribir(panel(conductor(), en: t0, escala: 1, version: nueva), "panel-version-nueva-1x")
         // Sin nada conectado: el botón queda gris.
         try escribir(panel(conductor(mezcla: []), en: t0), "panel-vacio")
 
@@ -337,8 +340,10 @@ enum Muestras {
 
     /// El panel tal cual, sobre transparente. Con `portada`, sobre un fondo gris con su sombra, como se ve en pantalla.
     private static func panel(_ c: Conductor, en fecha: Date, muestra: MuestraPanel = MuestraPanel(),
-                              portada: Bool = false, escala: CGFloat = 2) throws -> CGImage {
-        let vista = VistaPanel(modelo: ModeloApp(conductor: c), fija: fecha, muestra: muestra).fixedSize()
+                              portada: Bool = false, escala: CGFloat = 2, version: VersionPublicada? = nil) throws -> CGImage {
+        let modelo = ModeloApp(conductor: c)
+        modelo.versionPublicada = version
+        let vista = VistaPanel(modelo: modelo, fija: fecha, muestra: muestra).fixedSize()
         let r: ImageRenderer<AnyView>
         if portada {
             // La sombra es del panel entero, no de cada cosa que tiene adentro.

@@ -1,7 +1,7 @@
 /// Identidad de la app: el único lugar donde vive el nombre que ve la persona.
 enum Marca {
     static let nombre = "Soothe"
-    static let version = "2.4.1"
+    static let version = "2.5"
     static let bundleID = "local.soothe"
     static let frase = "Sonido con ciencia para calmar la mente."
 }

@@ -25,6 +25,7 @@ enum Principal {
     static var repisaViva: VentanaRepisa?
     static var bienvenidaViva: VentanaBienvenida?
     static var delegadoVivo: DelegadoApp?
+    static var buscadorVersionesVivo: BuscadorVersiones?
 
     /// La app vive en la barra de menús, con su panel. Al abrir no suena nada: el sonido empieza solo cuando se pide.
     static func barra() {
@@ -64,6 +65,11 @@ enum Principal {
             repisaViva = repisa
             delegadoVivo = delegado
             app.delegate = delegado
+
+            // Una vez al día pregunta a GitHub si hay una versión nueva: lo único que Soothe hace por internet.
+            let buscador = BuscadorVersiones(modelo: modelo)
+            buscador.empezar()
+            buscadorVersionesVivo = buscador
 
             let bienvenida = VentanaBienvenida()
             bienvenidaViva = bienvenida

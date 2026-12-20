@@ -175,6 +175,35 @@ enum EnsayoGestos {
         clic(botonOnda)
         anotar(modelo.conductor.onda, "El mismo botón, que pasó a decir \"Mostrar la onda\", la vuelve a mostrar", modelo.conductor.rotuloOnda)
 
+        print("\nUna versión nueva")
+        // Sin versión publicada no hay línea: un clic justo sobre el pie, a la derecha, no pide ninguna página.
+        var paginas: [URL] = []
+        modelo.acciones = AccionesPanel(abrirCiencia: { _ in }, abrirPagina: { paginas.append($0) }, salir: {})
+        // El alto se mide en una vista nueva: la del ensayo ya no sigue a su contenido.
+        func medir() -> CGFloat { NSHostingView(rootView: VistaPanel(modelo: modelo)).fittingSize.height }
+        let sinAviso = medir()
+        let nueva = VersionPublicada(numero: "9.0", pagina: URL(string: "https://github.com/LastrarterotH/soothe/releases/tag/v9.0")!)
+        modelo.versionPublicada = nueva
+        pasar(0.2)
+        let conAviso = medir()
+        vista.frame.size.height = conAviso
+        ventana.setContentSize(NSSize(width: Diseno.ancho, height: conAviso))
+        vista.layoutSubtreeIfNeeded()
+        pasar(0.2)
+        // "Descargar" va a la derecha, en la línea sobre el pie (el pie mide 12.5 de letra más 22 de margen).
+        clic(CGPoint(x: Diseno.ancho - Diseno.margen - 30, y: conAviso - 34 - 12))
+        anotar(conAviso > sinAviso + 20 && paginas == [nueva.pagina],
+               "Con una versión más nueva aparece una línea sobre el pie, y \"Descargar\" pide su página",
+               String(format: "el panel crece %.0f pt", conAviso - sinAviso))
+        modelo.versionPublicada = VersionPublicada(numero: Marca.version, pagina: nueva.pagina)
+        pasar(0.2)
+        anotar(abs(medir() - sinAviso) < 0.5, "Con la misma versión que corre, no hay aviso")
+        modelo.versionPublicada = nil
+        vista.frame.size.height = alto
+        ventana.setContentSize(NSSize(width: Diseno.ancho, height: alto))
+        vista.layoutSubtreeIfNeeded()
+        pasar(0.2)
+
         print("\nEl botón y una pausa en curso")
         clic(boton)
         pasar(1.2)

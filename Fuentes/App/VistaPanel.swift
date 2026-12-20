@@ -186,6 +186,7 @@ struct VistaPanel: View {
             .coordinateSpace(.named(Tablero.espacio))
             .filete(.bottom, Diseno.tinta)
             ajustes
+            if let v = versionParaAvisar(modelo.versionPublicada, actual: Marca.version) { versionNueva(v) }
             pie
         }
         .frame(width: Diseno.ancho)
@@ -587,6 +588,25 @@ struct VistaPanel: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .filete(.bottom, Diseno.linea)
+    }
+
+    /// Una versión más nueva publicada (`BuscadorVersiones`): una línea sobre el pie y "Descargar", que abre su página.
+    /// Como en Seer.
+    private func versionNueva(_ v: VersionPublicada) -> some View {
+        HStack(spacing: 8) {
+            Text(textoVersionNueva(v)).font(Diseno.letra(12.5, .medium)).lineaCSS(12.5).foregroundStyle(Diseno.tinta)
+            Spacer(minLength: 8)
+            Button { modelo.acciones.abrirPagina(v.pagina) } label: {
+                Text(textoDescargarVersion).font(Diseno.letra(12.5, .semibold)).foregroundStyle(Diseno.tinta)
+                    .padding(.horizontal, 10).frame(height: 24)
+                    .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Diseno.linea, lineWidth: 1))
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help(v.pagina.absoluteString)
+            .accessibilityLabel("Descargar \(Marca.nombre) \(v.numero)")
+        }
+        .padding(EdgeInsets(top: 10, leading: Diseno.margen, bottom: 0, trailing: Diseno.margen))
     }
 
     // 7. Pie: la ciencia detrás de lo conectado, la ventanita de la Onda, y Salir

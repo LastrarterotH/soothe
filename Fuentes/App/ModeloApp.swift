@@ -6,6 +6,8 @@ struct AccionesPanel {
     var abrirCiencia: (Calma?) -> Void = { _ in }
     /// La ventana con todas las macetas que florecieron.
     var abrirRepisa: () -> Void = {}
+    /// La página de una versión nueva, en el navegador.
+    var abrirPagina: (URL) -> Void = { NSWorkspace.shared.open($0) }
     var salir: () -> Void = {}
 }
 
@@ -18,6 +20,8 @@ final class ModeloApp {
     /// La última pausa sumó una hoja que nadie vio salir: el panel estaba cerrado y la ventanita no la mostró.
     /// Mientras sea así, la maceta del panel espera como estaba antes de esa pausa, y la hoja sale cuando el panel se abre.
     private(set) var hojaPorVer = false
+    /// La última versión publicada, según GitHub (`BuscadorVersiones`). El panel avisa si es más nueva que esta.
+    var versionPublicada: VersionPublicada?
 
     @ObservationIgnored var acciones = AccionesPanel()
     @ObservationIgnored private let sonido: MotorSonido?
